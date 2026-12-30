@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f2">
+    <meta name="description" content="Luhambo — thoughtful, practical support for your health journey.">
+    <title>Luhambo — The Journey</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" data-page="home" aria-label="Luhambo home">
+          <span class="brand-mark" aria-hidden="true">l</span>
+          <span class="brand-copy"><strong>luhambo</strong><small>THE JOURNEY</small></span>
+        </a>
+        <div class="side-label">YOUR SPACE</div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-page="home"><span class="nav-icon">⌂</span><span>Home</span></button>
+          <button class="nav-link" data-page="treatment"><span class="nav-icon">◷</span><span>Treatment</span><span class="nav-count" id="med-count">0</span></button>
+          <button class="nav-link" data-page="wellness"><span class="nav-icon">♡</span><span>Wellness</span></button>
+          <button class="nav-link" data-page="health"><span class="nav-icon">＋</span><span>My health</span></button>
+          <button class="nav-link" data-page="community"><span class="nav-icon">◌</span><span>Community</span></button>
+          <button class="nav-link" data-page="help"><span class="nav-icon">?</span><span>Help & settings</span></button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="privacy-note"><span class="privacy-dot"></span><span><strong>On this device</strong><small>Your entries stay in this browser</small></span></div>
+          <button class="profile-button" data-page="help"><span class="avatar">L</span><span><strong>Your space</strong><small>Settings & privacy</small></span><span class="profile-arrow">↗</span></button>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <button class="menu-button" id="menu-button" aria-label="Open navigation">☰</button>
+          <div class="breadcrumb"><span>LUHAMBO</span><span class="crumb-slash">/</span><strong id="current-section">HOME</strong></div>
+          <div class="top-actions"><span class="offline-pill"><span></span> Available offline</span><button class="icon-button" data-page="help" aria-label="Settings">⚙</button></div>
+        </header>
+        <div class="page-container" id="page-container" aria-live="polite"></div>
+        <footer class="footer"><span>Luhambo · The Journey</span><span>Support for your whole self</span></footer>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="modal-backdrop" id="modal-backdrop" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" id="modal-close" aria-label="Close dialog">×</button>
+        <div id="modal-content"></div>
+      </section>
+    </div>
+    <script src="app.js" defer></script>
+    <script>
+      if ("serviceWorker" in navigator && location.protocol !== "file:") {
+        window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+      }
+    </script>
+  </body>
+</html>
